@@ -1,0 +1,57 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>ProductManagerEAR</groupId>
+	<artifactId>ProductManagerEAR</artifactId>
+	<version>1.0.0</version>
+	<packaging>ear</packaging>
+	<name>ProductManagerEAR</name>
+	<dependencies>
+		<dependency>
+			<groupId>ProductManager</groupId>
+			<artifactId>ProductManager</artifactId>
+			<version>1.0.0</version>
+			<type>ejb</type>
+		</dependency>
+		<!-- <dependency>
+			<groupId>ProductWeb</groupId>
+			<artifactId>ProductWeb</artifactId>
+			<version>1.0.0</version>
+			<type>war</type>
+		</dependency> -->
+
+	</dependencies>
+	<build>
+		<resources>
+			<resource>
+				<directory>/src/main/application</directory>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<artifactId>maven-ear-plugin</artifactId>
+				<version>2.9</version>
+				<configuration>
+					<earSourceDirectory>EarContent</earSourceDirectory>
+					<generateApplicationXml>false</generateApplicationXml>
+					<version>6</version>
+					<defaultLibBundleDir>lib</defaultLibBundleDir>
+					<modules>
+						<ejbModule>
+							<groupId>ProductManager</groupId>
+							<artifactId>ProductManager</artifactId>
+							<uri>ProductManager.jar</uri>
+							<bundleFileName>ProductManager-1.0.0</bundleFileName>
+						</ejbModule>
+						<!-- <webModule>
+							<groupId>ProductWeb</groupId>
+							<artifactId>ProductWeb</artifactId>
+							<uri>ProductWeb.war</uri>
+							<bundleFileName>ProductWeb-1.0.0</bundleFileName>
+						</webModule> -->
+					</modules>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

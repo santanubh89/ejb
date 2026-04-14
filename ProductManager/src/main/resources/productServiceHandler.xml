@@ -1,0 +1,12 @@
+<jwshc:handler-config xmlns:jwshc="http://www.bea.com/xml/ns/jws"
+   xmlns:soap1="http://HandlerInfo.org/Server1"
+   xmlns:soap2="http://HandlerInfo.org/Server2"
+   xmlns="http://java.sun.com/xml/ns/j2ee" >
+   <jwshc:handler-chain>
+     <jwshc:handler-chain-name>HandlerChain</jwshc:handler-chain-name>
+     <jwshc:handler>
+       <handler-name>productServiceHandler</handler-name>
+       <handler-class>com.util.soap.ProductServiceHandler</handler-class>
+     </jwshc:handler>
+   </jwshc:handler-chain>
+</jwshc:handler-config>
